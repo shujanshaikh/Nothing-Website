@@ -11,9 +11,10 @@ html {
   }
   
   nav {
-    background-color: gray;
+    background-color: #2c3e50;
     color: white;
     padding: 20px 50px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
   }
   
   .navTop {
@@ -25,19 +26,20 @@ html {
   .search {
     display: flex;
     align-items: center;
-    background-color: rgb(73, 73, 71);
-    padding: 10px 20px;
-    border-radius: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle shadow for depth */
-    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transitions */
-    /* Icon style */
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 12px 24px;
+    border-radius: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
     position: relative;
     overflow: hidden;
+    backdrop-filter: blur(10px);
   }
   
   .search:hover {
-    background-color: whitesmoke; /* Lighter shade on hover */
-    transform: scale(1.05); /* Slight zoom effect on hover */
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: scale(1.02);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
   }
   
   .search input[type="text"] {
@@ -96,12 +98,11 @@ html {
   .menuItem:hover {
     margin-right: 50px;
     cursor: pointer;
-    color: rgb(12, 0, 0);
-    font-weight: 400;
-
-    animation: ease-in-out;
-    transform: scale(1.1); /* Zoom in effect */
-    transition: transform 0.3s ease; /* Smooth transition */
+    color: #ecf0f1;
+    font-weight: 600;
+    transform: scale(1.05);
+    transition: all 0.3s ease;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
   }
   
   .slider {
@@ -170,15 +171,21 @@ html {
     font-size: 30px;
     font-weight: 900;
     color: white;
-    border: 1px solid gray;
-    background-color: black;
+    border: 2px solid #ecf0f1;
+    background-color: rgba(0, 0, 0, 0.8);
     z-index: 1;
     cursor: pointer;
+    padding: 15px 30px;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
   }
   
   .buyButton:hover {
     background-color: white;
     color: black;
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
   }
   
   .sliderItem:nth-child(1) .sliderBg {
@@ -308,31 +315,42 @@ html {
   
   .payButton {
     position: absolute;
-    height: 40px;
-    bottom: -40;
+    height: 50px;
+    bottom: -50px;
     width: 100%;
     left: 0;
-    -webkit-box-shadow: 0px 0px 13px 2px rgba(0, 0, 0, 0.3);
-    box-shadow: 0px 0px 13px 2px rgba(0, 0, 0, 0.3);
-    background-color: #369e62;
+    box-shadow: 0 4px 20px rgba(54, 158, 98, 0.3);
+    background: linear-gradient(135deg, #369e62, #2d8652);
     color: white;
     border: none;
     cursor: pointer;
+    font-weight: 600;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    border-radius: 0 0 10px 10px;
   }
   
   .close {
-    width: 20px;
-    height: 20px;
+    width: 30px;
+    height: 30px;
     position: absolute;
-    background-color: gray;
+    background-color: #e74c3c;
     color: white;
-    top: 10px;
-    right: 10px;
+    top: 15px;
+    right: 15px;
     display: flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    padding: 2px;
+    padding: 5px;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    font-weight: bold;
+  }
+
+.close:hover {
+    background-color: #c0392b;
+    transform: scale(1.1) rotate(90deg);
   }
   
   .productImg {
@@ -364,38 +382,60 @@ html {
   }
   
   .color {
-    width: 32px;
-    height: 32px;
-    border-radius: 5px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
     background-color: black;
     margin-right: 10px;
     cursor: pointer;
+    transition: all 0.3s ease;
+    border: 3px solid transparent;
   }
   
   .color:last-child {
     background-color: rgb(189, 189, 216);
   }
+
+.color:hover {
+    transform: scale(1.1);
+    border-color: #2c3e50;
+  }
   
   .size {
-    padding: 5px 20px;
-    border: 1px solid black;
+    padding: 8px 24px;
+    border: 2px solid #2c3e50;
     margin-right: 10px;
     cursor: pointer;
     font-size: 20px;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    background-color: white;
+  }
+
+.size:hover {
+    background-color: #2c3e50;
+    color: white;
+    transform: scale(1.05);
   }
   
   .productButton {
     float: right;
-    padding: 10px 20px;
-    background-color: black;
+    padding: 12px 24px;
+    background-color: #2c3e50;
     color: white;
     font-weight: 600;
     cursor: pointer;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    border: none;
+    box-shadow: 0 4px 15px rgba(44, 62, 80, 0.3);
   }
   
   .productButton:hover {
     background-color: white;
-    color: black;
+    color: #2c3e50;
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(44, 62, 80, 0.4);
   }
   
   .gallery {
@@ -467,6 +507,12 @@ html {
     margin-bottom: 10px;
     color: gray;
     cursor: pointer;
+    transition: all 0.3s ease;
+  }
+
+.fListItem:hover {
+    color: #2c3e50;
+    transform: translateX(5px);
   }
   
   .footerRight {
@@ -478,13 +524,32 @@ html {
   }
   
   .fInput {
-    padding: 5px;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    outline: none;
+    transition: all 0.3s ease;
+  }
+
+.fInput:focus {
+    border-color: #2c3e50;
+    box-shadow: 0 0 0 3px rgba(44, 62, 80, 0.1);
   }
   
   .fButton {
-    padding: 5px;
-    background-color: black;
+    padding: 8px 16px;
+    background-color: #2c3e50;
     color: white;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
+  }
+
+.fButton:hover {
+    background-color: #34495e;
+    transform: scale(1.05);
   }
   
   .fIcons{
