@@ -11,9 +11,10 @@ html {
   }
   
   nav {
-    background-color: gray;
-    color: white;
-    padding: 20px 50px;
+    background-color: #ffffff;
+    color: #000000;
+    padding: 15px 30px;
+    border-bottom: 1px solid #e0e0e0;
   }
   
   .navTop {
@@ -25,19 +26,14 @@ html {
   .search {
     display: flex;
     align-items: center;
-    background-color: rgb(73, 73, 71);
-    padding: 10px 20px;
-    border-radius: 20px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add a subtle shadow for depth */
-    transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth transitions */
-    /* Icon style */
-    position: relative;
-    overflow: hidden;
+    background-color: #f5f5f5;
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: 1px solid #e0e0e0;
   }
   
   .search:hover {
-    background-color: whitesmoke; /* Lighter shade on hover */
-    transform: scale(1.05); /* Slight zoom effect on hover */
+    background-color: #eeeeee;
   }
   
   .search input[type="text"] {
@@ -51,7 +47,7 @@ html {
   }
   
   .search input[type="text"]::placeholder {
-    color: rgba(255, 255, 255, 0.8); /* Placeholder color */
+    color: #999999;
   }
   
   .search button {
@@ -87,26 +83,19 @@ html {
   }
   
   .menuItem {
-    margin-right: 50px;
+    margin-right: 30px;
     cursor: pointer;
-    color: rgb(255, 255, 255);
+    color: #333333;
     font-weight: 400;
+    font-size: 14px;
   } 
 
   .menuItem:hover {
-    margin-right: 50px;
-    cursor: pointer;
-    color: rgb(12, 0, 0);
-    font-weight: 400;
-
-    animation: ease-in-out;
-    transform: scale(1.1); /* Zoom in effect */
-    transition: transform 0.3s ease; /* Smooth transition */
+    color: #000000;
   }
   
   .slider {
     background: url("https://images.unsplash.com/photo-1604147495798-57beb5d6af73?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2370&q=80");
-    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 85%);
     overflow: hidden;
   }
   
@@ -125,10 +114,7 @@ html {
   }
   
   .sliderBg {
-    width: 750px;
-    height: 750px;
-    border-radius: 50%;
-    position: absolute;
+    display: none;
   }
   
   .sliderImg {
@@ -144,22 +130,27 @@ html {
     position: absolute;
     top: 10%;
     right: 10%;
-    font-size: 60px;
-    font-weight: 900;
+    font-size: 48px;
+    font-weight: 300;
     text-align: center;
-    color: white;
+    color: #ffffff;
     z-index: 1;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 20px;
+    border-radius: 8px;
   }
   
   .sliderPrice {
     position: absolute;
     top: 10%;
     left: 10%;
-    font-size: 60px;
+    font-size: 36px;
     font-weight: 300;
     text-align: center;
-    color: white;
-    border: 1px solid gray;
+    color: #ffffff;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px 25px;
+    border-radius: 8px;
     z-index: 1;
   }
   
@@ -217,7 +208,8 @@ html {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 50px;
+    padding: 40px 20px;
+    background-color: #ffffff;
   }
   
   .feature {
@@ -233,28 +225,28 @@ html {
   }
   
   .featureTitle {
-    font-size: 20px;
-    font-weight: 600;
-    margin: 20px;
+    font-size: 16px;
+    font-weight: 500;
+    margin: 10px 0;
   }
   
   .featureDesc {
-    color: gray;
-    width: 50%;
-    height: 100px;
+    color: #666666;
+    width: 80%;
+    font-size: 14px;
+    line-height: 1.5;
   }
   
   .product {
     height: 100vh;
-    background-color: whitesmoke;
+    background-color: #fafafa;
     position: relative;
-    clip-path: polygon(0 15%, 100% 0, 100% 100%, 0% 100%);
   }
   
   .payment {
     width: 500px;
     height: 500px;
-    background-color: white;
+    background-color: #ffffff;
     position: absolute;
     top: 0;
     bottom: 0;
@@ -264,13 +256,14 @@ html {
     padding: 10px 50px;
     display: none;
     flex-direction: column;
-    -webkit-box-shadow: 0px 0px 13px 2px rgba(0, 0, 0, 0.3);
-    box-shadow: 0px 0px 13px 2px rgba(0, 0, 0, 0.3);
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
   }
   
   .payTitle {
-    font-size: 20px;
-    color: lightgray;
+    font-size: 18px;
+    color: #666666;
+    font-weight: 400;
   }
   
   label {
@@ -279,10 +272,11 @@ html {
   }
   
   .payInput {
-    padding: 10px;
+    padding: 12px;
     margin: 10px 0px;
-    border: none;
-    border-bottom: 1px solid gray;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background-color: #fafafa;
   }
   
   .payInput::placeholder {
@@ -312,20 +306,19 @@ html {
     bottom: -40;
     width: 100%;
     left: 0;
-    -webkit-box-shadow: 0px 0px 13px 2px rgba(0, 0, 0, 0.3);
-    box-shadow: 0px 0px 13px 2px rgba(0, 0, 0, 0.3);
-    background-color: #369e62;
+    background-color: #000000;
     color: white;
     border: none;
     cursor: pointer;
+    border-radius: 0 0 8px 8px;
   }
   
   .close {
-    width: 20px;
-    height: 20px;
+    width: 24px;
+    height: 24px;
     position: absolute;
-    background-color: gray;
-    color: white;
+    background-color: #f5f5f5;
+    color: #666666;
     top: 10px;
     right: 10px;
     display: flex;
@@ -333,6 +326,8 @@ html {
     justify-content: center;
     cursor: pointer;
     padding: 2px;
+    border-radius: 50%;
+    border: 1px solid #e0e0e0;
   }
   
   .productImg {
@@ -348,13 +343,16 @@ html {
   }
   
   .productTitle {
-    font-size: 75px;
-    font-weight: 900;
+    font-size: 48px;
+    font-weight: 300;
+    margin-bottom: 20px;
   }
   
   .productDesc {
-    font-style: 24px;
-    color: gray;
+    font-size: 16px;
+    color: #666666;
+    line-height: 1.6;
+    margin-bottom: 30px;
   }
   
   .colors,
@@ -386,30 +384,41 @@ html {
   
   .productButton {
     float: right;
-    padding: 10px 20px;
-    background-color: black;
+    padding: 12px 24px;
+    background-color: #000000;
     color: white;
-    font-weight: 600;
+    font-weight: 400;
     cursor: pointer;
+    border: none;
+    border-radius: 4px;
   }
   
   .productButton:hover {
-    background-color: white;
-    color: black;
+    background-color: #333333;
   }
   
   .gallery {
-    padding: 50px;
+    padding: 40px 20px;
     display: flex;
+    background-color: #fafafa;
   }
   
   .galleryItem {
     flex: 1;
-    padding: 50px;
+    padding: 20px;
+    text-align: center;
   }
   
   .galleryImg {
     width: 100%;
+    border-radius: 8px;
+  }
+
+.galleryTitle {
+    font-size: 18px;
+    font-weight: 400;
+    margin-bottom: 20px;
+    color: #333333;
   }
   
   .newSeason {
@@ -418,8 +427,8 @@ html {
   
   .nsItem {
     flex: 1;
-    background-color: black;
-    color: white;
+    background-color: #f8f8f8;
+    color: #333333;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -438,9 +447,13 @@ html {
   }
   
   .nsButton {
-    padding: 15px;
-    font-weight: 600;
+    padding: 12px 24px;
+    font-weight: 400;
     cursor: pointer;
+    background-color: #000000;
+    color: white;
+    border: none;
+    border-radius: 4px;
   }
   
   footer {
@@ -455,7 +468,9 @@ html {
   }
   
   .fMenuTitle {
-    font-size: 16px;
+    font-size: 14px;
+    font-weight: 500;
+    color: #333333;
   }
   
   .fList {
@@ -464,9 +479,10 @@ html {
   }
   
   .fListItem {
-    margin-bottom: 10px;
-    color: gray;
+    margin-bottom: 8px;
+    color: #666666;
     cursor: pointer;
+    font-size: 14px;
   }
   
   .footerRight {
@@ -478,13 +494,19 @@ html {
   }
   
   .fInput {
-    padding: 5px;
+    padding: 8px 12px;
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    background-color: #fafafa;
   }
   
   .fButton {
-    padding: 5px;
-    background-color: black;
+    padding: 8px 16px;
+    background-color: #000000;
     color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
   }
   
   .fIcons{
