@@ -1,137 +1,70 @@
-const wrapper = document.querySelector(".sliderWrapper");
-const menuItems = document.querySelectorAll(".menuItem");
-
 const products = [
   {
-    id: 1,
     title: "CMF by Nothing",
-    price: "17,999",
-    colors: [
-      {
-        code: "black",
-        img: "./img/air.png",
-      },
-      {
-        code: "darkblue",
-        img: "./img/air2.png",
-      },
-    ],
+    price: 249,
+    image: "air.png",
+    description: "The CMF Phone (1) pairs a 6.67-inch, 120 Hz AMOLED display with a MediaTek Dimensity 7300 chipset and a 50 MP Sony rear camera.",
   },
   {
-    id: 2,
     title: "Phone (2)",
     price: 149,
-    colors: [
-      {
-        code: "lightgray",
-        img: "./img/jordan.png",
-      },
-      {
-        code: "green",
-        img: "./img/jordan2.png",
-      },
-    ],
+    image: "jordan.png",
+    description: "A smartphone with a transparent design and the Glyph Interface for light-based notifications.",
   },
   {
-    id: 3,
     title: "Ear (2)",
     price: 109,
-    colors: [
-      {
-        code: "lightgray",
-        img: "./img/blazer.png",
-      },
-      {
-        code: "green",
-        img: "./img/blazer2.png",
-      },
-    ],
+    image: "blazer.png",
+    description: "Wireless earbuds with active noise cancellation and a transparent charging case.",
   },
   {
-    id: 4,
     title: "Power (45W)",
     price: 129,
-    colors: [
-      {
-        code: "black",
-        img: "./img/crater.png",
-      },
-      {
-        code: "lightgray",
-        img: "./img/crater2.png",
-      },
-    ],
+    image: "crater.png",
+    description: "A 45 W charging accessory for compatible devices.",
   },
   {
-    id: 5,
     title: "Cable (c-c)",
     price: 99,
-    colors: [
-      {
-        code: "gray",
-        img: "./img/hippie.png",
-      },
-      {
-        code: "black",
-        img: "./img/hippie2.png",
-      },
-    ],
+    image: "hippie.png",
+    description: "A USB-C to USB-C cable for charging and connecting compatible devices.",
   },
 ];
 
-let choosenProduct = products[0];
+const menuItems = document.querySelectorAll(".menuItem");
+const sliderImage = document.querySelector(".sliderImg");
+const productImage = document.querySelector(".productImg");
+const dialog = document.querySelector(".payment");
+const priceFormat = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+});
 
-const currentProductImg = document.querySelector(".productImg");
-const currentProductTitle = document.querySelector(".productTitle");
-const currentProductPrice = document.querySelector(".productPrice");
-const currentProductColors = document.querySelectorAll(".color");
-const currentProductSizes = document.querySelectorAll(".size");
+function selectProduct(index) {
+  const product = products[index];
+  const price = priceFormat.format(product.price);
 
-menuItems.forEach((item, index) => {
-  item.addEventListener("click", () => {
-    //change the current slide
-    wrapper.style.transform = `translateX(${-100 * index}vw)`;
-
-    //change the choosen product
-    choosenProduct = products[index];
-
-    //change texts of currentProduct
-    currentProductTitle.textContent = choosenProduct.title;
-    currentProductPrice.textContent = "$" + choosenProduct.price;
-    currentProductImg.src = choosenProduct.colors[0].img;
-
-    //assing new colors
-    currentProductColors.forEach((color, index) => {
-      color.style.backgroundColor = choosenProduct.colors[index].code;
-    });
+  menuItems.forEach((item) => {
+    item.setAttribute("aria-pressed", Number(item.dataset.product) === index);
   });
-});
 
-currentProductColors.forEach((color, index) => {
-  color.addEventListener("click", () => {
-    currentProductImg.src = choosenProduct.colors[index].img;
-  });
-});
+  document.querySelector(".slideNumber").textContent = `${String(index + 1).padStart(2, "0")} / ${String(products.length).padStart(2, "0")}`;
+  document.querySelector(".sliderTitle").textContent = product.title;
+  document.querySelector(".productTitle").textContent = product.title;
+  document.querySelector(".productPrice").textContent = price;
+  document.querySelector(".productDesc").textContent = product.description;
+  document.querySelector("#checkoutTitle").textContent = product.title;
+  document.querySelector(".checkoutPrice").textContent = price;
 
-currentProductSizes.forEach((size, index) => {
-  size.addEventListener("click", () => {
-    currentProductSizes.forEach((size) => {
-      size.style.backgroundColor = "white";
-      size.style.color = "black";
-    });
-    size.style.backgroundColor = "black";
-    size.style.color = "white";
-  });
-});
+  for (const image of [sliderImage, productImage]) {
+    image.src = `./img/${product.image}`;
+    image.alt = product.title;
+  }
+}
 
-const productButton = document.querySelector(".productButton");
-const payment = document.querySelector(".payment");
-const close = document.querySelector(".close");
+for (const control of document.querySelectorAll("[data-product]")) {
+  control.addEventListener("click", () => selectProduct(Number(control.dataset.product)));
+}
 
-productButton.addEventListener("click", () => {
-  payment.style.display = "flex";
-});
-
-close.addEventListener("click", () => {
-  payment.style.display = "none";
-});
+document.querySelector(".productButton").addEventListener("click", () => dialog.showModal());
